@@ -17,7 +17,7 @@ $router = new \Bramus\Router\Router();
 //     die;
 // });
 
-$router->get('/home', HomeController::class . '@index');
+$router->get('/', HomeController::class . '@index');
 $router->get('/detail', HomeController::class . '@detail');
 
 $router->set404(function () {
@@ -26,11 +26,11 @@ $router->set404(function () {
 //Route admin
 $router->mount('/admin', function() use ($router){
     $router->get('/products', ProductController::class . '@index');
-    $router->get('/products/create', ProductController::class . '@create');
+    $router->get('/products/add', ProductController::class . '@add');
     $router->post('/products/store', ProductController::class . '@store');
-    $router->get('/products/edit', ProductController::class . '@edit');
-    $router->post('/products/update', ProductController::class . '@update');
-    $router->get('/products/delete', ProductController::class . '@delete');
+    $router->get('/products/edit/{id}', ProductController::class . '@edit');
+    $router->post('/products/update/{id}', ProductController::class . '@update');
+    $router->get('/products/delete/{id}', ProductController::class . '@delete');
 });
 
 // Run it!
